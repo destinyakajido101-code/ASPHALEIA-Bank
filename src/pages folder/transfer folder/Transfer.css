@@ -1,0 +1,257 @@
+
+/* TRANSFER PAGE */
+.transfer-page {
+    width: 100%;
+    padding: 25px;
+    color: #252525;
+}
+
+/* HEADING */
+.transfer-heading {
+    margin-bottom: 25px;
+}
+
+.transfer-heading h2 {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.transfer-heading p {
+    color: #888;
+    font-size: 14px;
+}
+
+/* AVAILABLE BALANCE */
+.transfer-balance {
+    background: #252525;
+    color: white;
+    padding: 22px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    max-width: 500px;
+}
+
+.transfer-balance p {
+    color: #d0d0d0;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.transfer-balance h3 {
+    color: #d6bd83;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* TRANSFER FORM */
+.transfer-form {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    max-width: 650px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.transfer-form h4 {
+    font-size: 18px;
+    margin-bottom: 22px;
+    font-weight: 600;
+}
+
+.transfer-form > div {
+    margin-bottom: 18px;
+}
+
+.transfer-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.transfer-form input,
+.transfer-form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+}
+
+.transfer-form input:focus,
+.transfer-form select:focus {
+    border-color: #b99b5b;
+}
+
+/* CONTINUE BUTTON */
+.transfer-form button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #252525;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.transfer-form button:hover {
+    background: #b99b5b;
+}
+
+
+
+/* TABLET AND MOBILE */
+@media (max-width: 768px) {
+    .transfer-page {
+        padding: 15px;
+        padding-bottom: 100px;
+    }
+
+    .transfer-form {
+        padding: 18px;
+    }
+
+    .transfer-heading h2 {
+        font-size: 22px;
+    }
+
+    .transfer-balance {
+        max-width: 100%;
+    }
+    .transfer-content {
+    padding-bottom: 80px;
+}
+}
+
+
+
+/* =================================
+   TRANSFER FORM ERROR MESSAGES
+================================= */
+
+.transfer-error {
+    color: #c0392b;
+    font-size: 13px;
+    margin-top: 7px;
+    margin-bottom: 0;
+}
+
+/* =================================
+   TRANSFER REVIEW SCREEN
+================================= */
+
+.transfer-review {
+    max-width: 650px;
+}
+
+.review-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 14px;
+}
+
+.review-detail span {
+    color: #888888;
+}
+
+.review-detail strong {
+    color: #252525;
+    text-align: right;
+}
+
+.transfer-demo-note {
+    margin-top: 20px;
+    padding: 12px;
+    background: #f5f1e8;
+    color: #75613c;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* =================================
+   ASPHALEIA TRANSFER DARK MODE
+================================= */
+
+.app.dark-mode .transfer-content {
+    color: #f1f1f1;
+}
+
+.app.dark-mode .transfer-heading h2 {
+    color: #f1f1f1;
+}
+
+.app.dark-mode .transfer-heading p {
+    color: #aaaaaa;
+}
+
+.app.dark-mode .transfer-balance {
+    background: #202020;
+    border: 1px solid #383838;
+}
+
+.app.dark-mode .transfer-form {
+    background: #202020;
+    color: #f1f1f1;
+    border: 1px solid #383838;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+}
+
+.app.dark-mode .transfer-form h4 {
+    color: #f1f1f1;
+}
+
+.app.dark-mode .transfer-form label {
+    color: #dddddd;
+}
+
+.app.dark-mode .transfer-form input,
+.app.dark-mode .transfer-form select {
+    background: #292929;
+    color: #f1f1f1;
+    border: 1px solid #484848;
+}
+
+.app.dark-mode .transfer-form input::placeholder {
+    color: #999999;
+}
+
+.app.dark-mode .transfer-form input:focus,
+.app.dark-mode .transfer-form select:focus {
+    border-color: #c5a76b;
+}
+
+.app.dark-mode .transfer-form select option {
+    background: #292929;
+    color: #f1f1f1;
+}
+
+.app.dark-mode .review-detail {
+    border-bottom-color: #414141;
+}
+
+.app.dark-mode .review-detail span {
+    color: #aaaaaa;
+}
+
+.app.dark-mode .review-detail strong {
+    color: #f1f1f1;
+}
+
+.app.dark-mode .transfer-demo-note {
+    background: #383225;
+    color: #e2c995;
+}
+
+.app.dark-mode .transfer-error {
+    color: #ff8585;
+}
+

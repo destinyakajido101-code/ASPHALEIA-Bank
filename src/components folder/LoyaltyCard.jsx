@@ -1,52 +1,225 @@
+import { useDispatch } from "react-redux";
+import { addTransaction } from "../features folder/transaction folder/transactionSlice";
+import { useState } from "react";
 
-import { FaCrown, FaGift, FaArrowRight } from "react-icons/fa";
+import { FaCrown, FaGift, FaArrowRight, FaWallet, FaGem } from "react-icons/fa";
 
 function LoyaltyCard() {
+  const dispatch = useDispatch();
 
-    return (
+  const [showRewards, setShowRewards] = useState(false);
+  const [selectedReward, setSelectedReward] = useState(null);
+  const [message, setMessage] = useState("");
 
-        <section className="loyalty-card">
+  const [points, setPoints] = useState(() => {
+    return Number(localStorage.getItem("asphaleiaPoints")) || 24850;
+  });
 
-            <div className="loyalty-heading">
-                <div>
-                    <FaCrown />
-                    <h3>ASPHALEIA Rewards</h3>
-                </div>
+  const [redeemedRewards, setRedeemedRewards] = useState(() => {
+    return JSON.parse(localStorage.getItem("asphaleiaRedeemedRewards") || "[]");
+  });
 
-                <span>PLATINUM</span>
-            </div>
+  const rewards = [
+    {
+      id: 1,
+      name: "Shopping Voucher",
+      description: "Enjoy discounts on your favourite shopping.",
+      cost: 5000,
+      icon: <FaGift />,
+    },
+    {
+      id: 2,
+      name: "Cashback Reward",
+      description: "Get cashback credited to your account.",
+      cost: 10000,
+      icon: <FaWallet />,
+    },
+    {
+      id: 3,
+      name: "Lifestyle Benefits",
+      description: "Enjoy exclusive lifestyle privileges.",
+      cost: 15000,
+      icon: <FaGem />,
+    },
+  ];
 
-            <div className="loyalty-points">
-                <p>Available Reward Points</p>
-                <h2>24,850 <small>pts</small></h2>
-            </div>
+  function confirmRedemption() {
+    if (points < selectedReward.cost) {
+      setMessage("You don't have enough reward points.");
+      setSelectedReward(null);
+      return;
+    }
 
-            <div className="loyalty-progress">
+    const newTransaction = {
+      id: Date.now(),
+      type: "reward",
+      description: `${selectedReward.name} Redeemed`,
+      amount: selectedReward.cost,
+      date: new Date().toISOString(),
+      status: "Completed",
+    };
 
-                <div className="progress-info">
-                    <span>Next reward level</span>
-                    <span>75%</span>
-                </div>
+    dispatch(addTransaction(newTransaction));
 
-                <div className="progress">
-                    <div
-                        className="progress-bar"
-                        style={{ width: "75%" }}
-                    ></div>
-                </div>
-
-            </div>
-
-            <button className="loyalty-button">
-                <FaGift />
-                Explore Rewards
-                <FaArrowRight />
-            </button>
-
-        </section>
-
+    // Save transaction to localStorage
+    const savedTransactions = JSON.parse(
+      localStorage.getItem("asphaleiaTransactions") || "[]",
     );
 
+    localStorage.setItem(
+      "asphaleiaTransactions",
+      JSON.stringify([newTransaction, ...savedTransactions]),
+    );
+
+    setPoints(points - selectedReward.cost);
+
+    setRedeemedRewards([...redeemedRewards, selectedReward.id]);
+
+    setMessage(`${selectedReward.name} redeemed successfully!`);
+
+    localStorage.setItem("asphaleiaPoints", points - selectedReward.cost);
+
+    localStorage.setItem(
+      "asphaleiaRedeemedRewards",
+      JSON.stringify([...redeemedRewards, selectedReward.id]),
+    );
+
+    setSelectedReward(null);
+  }
+
+  return (
+    <section className="loyalty-card">
+      <div className="loyalty-heading">
+        <div>
+          <FaCrown />
+          <h3>ASPHALEIA Rewards</h3>
+        </div>
+        <span>PLATINUM</span>
+      </div>
+
+      <div className="loyalty-points">
+        <p>Available Reward Points</p>
+        <h2>
+          {points.toLocaleString()} <small>pts</small>
+        </h2>
+      </div>
+
+      <div className="loyalty-progress">
+        <div className="progress-info">
+          <span>Reward Points Progress</span>
+          <span>{Math.round((points / 30000) * 100)}%</span>
+        </div>
+
+        <div className="progress">
+          <div
+            className="progress-bar"
+            style={{
+              width: `${Math.min((points / 30000) * 100, 100)}%`,
+            }}
+          ></div>
+        </div>
+      </div>
+
+      <button className="loyalty-button" onClick={() => setShowRewards(true)}>
+        <FaGift />
+        Explore Rewards
+        <FaArrowRight />
+      </button>
+
+      {showRewards && (
+        <div className="rewards-overlay">
+          <div className="rewards-modal">
+            <div className="rewards-header">
+              <div>
+                <FaCrown />
+                <h3>ASPHALEIA Rewards</h3>
+              </div>
+
+              <button onClick={() => setShowRewards(false)}>&times;</button>
+            </div>
+
+            <div className="rewards-balance">
+              <p>Your Available Points</p>
+              <h2>
+                {points.toLocaleString()} <small>pts</small>
+              </h2>
+              <span>PLATINUM MEMBER</span>
+            </div>
+
+            <div className="available-rewards">
+              <h3>Available Rewards</h3>
+
+              <div className="rewards-grid">
+                {rewards.map((reward) => (
+                  <div className="reward-item" key={reward.id}>
+                    {reward.icon}
+
+                    <h4>{reward.name}</h4>
+
+                    <p>{reward.description}</p>
+
+                    <span>{reward.cost.toLocaleString()} pts</span>
+
+                    <button
+                      disabled={redeemedRewards.includes(reward.id)}
+                      onClick={() => setSelectedReward(reward)}
+                    >
+                      {redeemedRewards.includes(reward.id)
+                        ? "Redeemed"
+                        : "Redeem"}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {selectedReward && (
+              <div className="confirmation-overlay">
+                <div className="confirmation-modal">
+                  <h3>Confirm Redemption</h3>
+
+                  <p>
+                    Are you sure you want to redeem {selectedReward.name} for{" "}
+                    {selectedReward.cost.toLocaleString()} points?
+                  </p>
+
+                  <div className="confirmation-balance">
+                    <span>Current points</span>
+                    <strong>{points.toLocaleString()} pts</strong>
+
+                    <span>Points to use</span>
+                    <strong>{selectedReward.cost.toLocaleString()} pts</strong>
+
+                    <span>Remaining points</span>
+                    <strong>
+                      {(points - selectedReward.cost).toLocaleString()} pts
+                    </strong>
+                  </div>
+
+                  <div className="confirmation-buttons">
+                    <button onClick={() => setSelectedReward(null)}>
+                      Cancel
+                    </button>
+
+                    <button onClick={confirmRedemption}>
+                      Confirm Redemption
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {message && (
+              <div className="reward-message">
+                <p>{message}</p>
+                <button onClick={() => setMessage("")}>OK</button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </section>
+  );
 }
 
 export default LoyaltyCard;

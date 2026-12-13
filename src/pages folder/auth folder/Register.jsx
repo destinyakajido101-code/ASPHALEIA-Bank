@@ -2,9 +2,19 @@ import { FaCrown } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import vaultImage from "../../assets folder/luxury-vault.jpg";
 import { useFormik } from "formik";
+import { useState } from "react";
+import Notification from "../../components folder/notification folder/Notification";
 import * as Yup from "yup";
 
 function Register() {
+  const [showNotification, setShowNotification] = useState(false);
+
+  const [notificationData, setNotificationData] = useState({
+    type: "",
+    title: "",
+    message: "",
+  });
+
   const navigate = useNavigate();
 
   const validationSchema = Yup.object({
@@ -44,7 +54,14 @@ function Register() {
       const savedUser = JSON.parse(localStorage.getItem("asphaleiaAccount"));
 
       if (savedUser && savedUser.email === values.email) {
-        alert("Email already in use!");
+        setNotificationData({
+          type: "error",
+          title: "Email Already Exists",
+          message:
+            "This email is already registered. Please use another email.",
+        });
+
+        setShowNotification(true);
       } else {
         const newUser = {
           fullname: values.fullname,
@@ -67,16 +84,77 @@ function Register() {
 
         localStorage.setItem("asphaleiaAccount", JSON.stringify(newUser));
 
-        alert("Account created successfully!");
+        setNotificationData({
+          type: "success",
+          title: "Account Created Successfully",
+          message:
+            "Welcome to ASPHALEIA Bank. Your banking journey starts here.",
+        });
 
-        navigate("/login");
+        setShowNotification(true);
+      }
+    },
+    onSubmit: (values) => {
+      const savedUser = JSON.parse(localStorage.getItem("asphaleiaAccount"));
+
+      if (savedUser && savedUser.email === values.email) {
+        setNotificationData({
+          type: "error",
+          title: "Email Already Exists",
+          message:
+            "This email is already registered. Please use another email.",
+        });
+
+        setShowNotification(true);
+      } else {
+        const newUser = {
+          fullname: values.fullname,
+          phone: values.phone,
+          email: values.email,
+          password: values.password,
+
+          accountNumber: String(
+            Math.floor(1000000000 + Math.random() * 9000000000),
+          ),
+
+          bankName: "ASPHALEIA Bank",
+          accountType: "Savings",
+          accountStatus: "Active",
+
+          balance: 0,
+          totalReceived: 0,
+          totalTransferred: 0,
+        };
+
+        localStorage.setItem("asphaleiaAccount", JSON.stringify(newUser));
+
+        setNotificationData({
+          type: "success",
+          title: "Account Created Successfully",
+          message:
+            "Welcome to ASPHALEIA Bank. Your banking journey starts here.",
+        });
+
+        setShowNotification(true);
       }
     },
   });
 
   return (
     <div className="register-page">
-      {/* Left side - Branding */}
+      <Notification
+        isOpen={showNotification}
+        type={notificationData.type}
+        title={notificationData.title}
+        message={notificationData.message}
+        onClose={() => {
+          setShowNotification(false);
+
+          if (notificationData.type === "success") {
+            navigate("/login");
+          }
+        }}
+      />
       <div className="register-brand-panel">
         <div className="login-brand">
           <FaCrown />

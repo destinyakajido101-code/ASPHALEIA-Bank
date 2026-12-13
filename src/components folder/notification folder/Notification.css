@@ -1,0 +1,156 @@
+
+/* NOTIFICATION BACKGROUND */
+
+.notification-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  animation: notificationFade 0.3s ease forwards;
+}
+
+/* NOTIFICATION BOX */
+
+.notification-box {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  padding: 35px 30px;
+  background: #202329;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 15px;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+  animation: notificationAppear 0.4s ease forwards;
+}
+
+/* CLOSE BUTTON */
+
+.notification-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  color: #aaa;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.notification-close:hover {
+  color: #d4af37;
+}
+
+/* ICON */
+
+.notification-icon {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+}
+
+/* SUCCESS ICON */
+
+.notification-icon.success {
+  background: rgba(212, 175, 55, 0.15);
+  color: #d4af37;
+  border: 1px solid #d4af37;
+}
+
+/* ERROR ICON */
+
+.notification-icon.error {
+  background: rgba(220, 53, 69, 0.12);
+  color: #e36b75;
+  border: 1px solid #e36b75;
+}
+
+/* HEADING */
+
+.notification-box h2 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: #d4af37;
+}
+
+/* MESSAGE */
+
+.notification-box p {
+  color: #d0d0d0;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+/* CONTINUE BUTTON */
+
+.notification-button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  background: #d4af37;
+  color: #202329;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.notification-button:hover {
+  background: #e5c65e;
+}
+
+/* ANIMATIONS */
+
+@keyframes notificationFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes notificationAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .notification-box {
+    max-width: 340px;
+    padding: 30px 22px;
+  }
+
+  .notification-box h2 {
+    font-size: 21px;
+  }
+
+  .notification-box p {
+    font-size: 12px;
+  }
+}

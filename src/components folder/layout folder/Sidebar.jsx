@@ -1,16 +1,19 @@
+
 import { Link } from "react-router-dom";
+
 import {
   FaCrown,
   FaHome,
-  FaChartLine,
+  FaInfoCircle,
   FaUsers,
   FaExchangeAlt,
-  FaGift,
+  FaPaperPlane,
   FaEnvelope,
   FaMapMarkerAlt,
   FaSignOutAlt,
   FaUser,
 } from "react-icons/fa";
+
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { logout } from "../../features folder/auth folder/authSlice";
@@ -26,6 +29,7 @@ function Sidebar() {
 
   return (
     <aside className="sidebar">
+
       {/* Brand */}
       <div className="sidebar-brand">
         <FaCrown className="brand-icon" />
@@ -35,12 +39,13 @@ function Sidebar() {
 
       {/* Navigation */}
       <nav className="sidebar-nav">
+
         <Link to="/dashboard">
           <FaHome /> Dashboard
         </Link>
 
-        <Link to="/investments">
-          <FaChartLine /> Investments
+        <Link to="/about" >
+          <FaInfoCircle /> About
         </Link>
 
         <Link to="/contacts">
@@ -51,8 +56,8 @@ function Sidebar() {
           <FaExchangeAlt /> Transactions
         </Link>
 
-        <Link to="/loyalty">
-          <FaGift /> Loyalty Programme
+        <Link to="/transfer">
+          <FaPaperPlane /> Transfer
         </Link>
 
         <Link to="/messages">
@@ -66,6 +71,7 @@ function Sidebar() {
         <Link to="/profile">
           <FaUser /> Profile
         </Link>
+
       </nav>
 
       {/* Membership */}
@@ -80,6 +86,7 @@ function Sidebar() {
           <FaSignOutAlt /> Sign Out
         </Link>
       </div>
+
     </aside>
   );
 }

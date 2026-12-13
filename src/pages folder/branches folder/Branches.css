@@ -1,0 +1,825 @@
+
+/* =========================================
+   ASPHALEIA ATM & BRANCHES PAGE
+========================================= */
+
+.branches-page {
+  min-height: 100vh;
+  background: #f7f7f5;
+  color: #252525;
+  transition: 0.3s ease;
+}
+
+.branches-content {
+  max-width: 1550px;
+  margin: auto;
+  padding: 30px 35px 70px;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.branches-heading {
+  margin-bottom: 35px;
+}
+
+.branches-heading span,
+.atm-card-intro > span,
+.atm-machine-text > span,
+.branch-location-heading > span {
+  color: #a88d5d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.branches-heading h1 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.branches-heading p {
+  color: #858585;
+  font-size: 14px;
+}
+
+/* =========================================
+   ATM CARD SECTION
+========================================= */
+
+.atm-card-section {
+  background: #ffffff;
+  border: 1px solid #eae8e1;
+  border-radius: 18px;
+  padding: 35px;
+  margin-bottom: 35px;
+}
+
+.atm-card-intro {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.atm-card-intro h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.atm-card-intro p {
+  color: #858585;
+  font-size: 13px;
+}
+
+/* =========================================
+   3D FLIPPING CARD
+========================================= */
+
+.atm-card-scene {
+  width: 100%;
+  max-width: 510px;
+  aspect-ratio: 1.586 / 1;
+  margin: 0 auto;
+  perspective: 1200px;
+}
+
+.atm-flip-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.9s ease;
+  cursor: pointer;
+}
+
+/* Flip on hover and keyboard focus */
+.atm-card-scene:hover .atm-flip-card,
+.atm-flip-card:focus .atm-flip-card,
+.atm-flip-card:focus-within {
+  transform: rotateY(180deg);
+}
+
+.atm-card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: linear-gradient(135deg, #30332f, #111411 70%);
+  color: #ffffff;
+  border: 1px solid rgba(197, 170, 120, 0.5);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* FRONT OF CARD */
+
+.atm-card-front {
+  padding: 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.atm-card-front::before,
+.atm-card-back::before {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border: 1px solid rgba(197, 170, 120, 0.12);
+  border-radius: 50%;
+  right: -70px;
+  top: -90px;
+  pointer-events: none;
+}
+
+.atm-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.atm-card-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d4bd91;
+  font-family: Georgia, serif;
+  font-size: clamp(12px, 2vw, 19px);
+  letter-spacing: 3px;
+}
+
+.atm-card-brand svg {
+  font-size: 21px;
+}
+
+.atm-card-wifi {
+  font-size: 22px;
+  color: #d4bd91;
+  transform: rotate(90deg);
+}
+
+.atm-card-chip {
+  width: 43px;
+  height: 33px;
+  background: linear-gradient(135deg, #e2d1a7, #a88c53);
+  border-radius: 6px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 5px;
+}
+
+.atm-card-chip div {
+  border: 1px solid rgba(80, 60, 30, 0.4);
+  border-radius: 2px;
+}
+
+.atm-card-number {
+  color: #e0d5bd;
+  font-size: clamp(11px, 2vw, 19px);
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.atm-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.atm-card-bottom span,
+.atm-card-security span {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #b9b2a4;
+  margin-bottom: 6px;
+}
+
+.atm-card-bottom h3 {
+  font-size: clamp(9px, 1.5vw, 13px);
+  font-weight: 500;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.atm-card-network {
+  position: absolute;
+  right: 7%;
+  bottom: 7%;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #c5aa78;
+}
+
+/* BACK OF CARD */
+
+.atm-card-back {
+  transform: rotateY(180deg);
+  padding: 0 0 20px;
+}
+
+.atm-card-magnetic {
+  width: 100%;
+  height: 22%;
+  background: #090a09;
+  margin-top: 8%;
+}
+
+.atm-card-back-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 7%;
+  gap: 15px;
+}
+
+.atm-card-signature {
+  flex: 1;
+}
+
+.atm-card-signature span {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #c5aa78;
+  margin-bottom: 8px;
+}
+
+.atm-card-signature div {
+  background: #e4ddce;
+  color: #333333;
+  padding: 9px;
+  min-height: 34px;
+  border-radius: 3px;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.atm-card-security {
+  text-align: center;
+}
+
+.atm-card-security strong {
+  display: inline-block;
+  background: #eeeeee;
+  color: #333333;
+  padding: 9px 15px;
+  border-radius: 3px;
+  letter-spacing: 3px;
+}
+
+.atm-card-back-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #c5aa78;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.atm-card-back-brand {
+  position: absolute;
+  right: 7%;
+  bottom: 6%;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #c5aa78;
+}
+
+/* Card hint */
+
+.atm-card-hint {
+  text-align: center;
+  color: #a88d5d;
+  font-size: 11px;
+  margin: 20px 0 30px;
+}
+
+.atm-card-hint svg {
+  margin-right: 6px;
+}
+
+/* =========================================
+   ACCOUNT DETAILS
+========================================= */
+
+.atm-account-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  border-top: 1px solid #eeeeea;
+  padding-top: 25px;
+}
+
+.atm-account-details > div {
+  padding: 12px;
+}
+
+.atm-account-details span {
+  color: #999999;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.atm-account-details h4 {
+  font-size: 14px;
+  margin-top: 9px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   ATM MACHINE SECTION
+========================================= */
+
+.atm-machine-section {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  align-items: center;
+  gap: 40px;
+  background: #202321;
+  color: #ffffff;
+  padding: 45px;
+  border-radius: 18px;
+  margin-bottom: 40px;
+  overflow: hidden;
+}
+
+.atm-machine-text h2 {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: 400;
+  margin: 15px 0;
+}
+
+.atm-machine-text > p {
+  color: #c1c3bf;
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 480px;
+}
+
+.atm-features {
+  display: grid;
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.atm-features div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #d4bd91;
+  font-size: 12px;
+}
+
+.atm-features svg {
+  font-size: 15px;
+}
+
+/* ATM machine illustration */
+
+.atm-machine-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+
+.atm-machine {
+  width: 230px;
+  min-height: 390px;
+  padding: 20px;
+  background: linear-gradient(145deg, #3a3d39, #171a17);
+  border: 2px solid #55574f;
+  border-radius: 17px;
+  box-shadow: 15px 20px 35px rgba(0, 0, 0, 0.3);
+}
+
+.atm-machine-brand {
+  text-align: center;
+  color: #d4bd91;
+  font-family: Georgia, serif;
+  letter-spacing: 2px;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.atm-machine-brand svg {
+  margin-right: 6px;
+}
+
+.atm-machine-screen {
+  background: #101d1b;
+  border: 4px solid #080b09;
+  border-radius: 5px;
+  height: 125px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #d4bd91;
+}
+
+.atm-machine-screen svg {
+  font-size: 20px;
+}
+
+.atm-machine-screen h3 {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  margin: 9px 0 4px;
+}
+
+.atm-machine-screen p {
+  font-size: 8px;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.atm-machine-slot {
+  width: 65%;
+  height: 9px;
+  background: #080908;
+  margin: 17px auto;
+  border: 1px solid #666666;
+  border-radius: 3px;
+}
+
+.atm-machine-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 75%;
+  margin: 15px auto;
+}
+
+.atm-machine-keypad span {
+  height: 18px;
+  background: #b4a27e;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.4);
+}
+
+.atm-machine-cash-slot {
+  width: 85%;
+  margin: 15px auto 0;
+  padding: 9px;
+  background: #080908;
+  border: 1px solid #55574f;
+  color: #d4bd91;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+/* =========================================
+   BRANCH LOCATION
+========================================= */
+
+.branch-location-section {
+  padding: 10px 0 30px;
+}
+
+.branch-location-heading {
+  margin-bottom: 25px;
+}
+
+.branch-location-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 31px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.branch-location-heading p {
+  color: #888888;
+  font-size: 13px;
+}
+
+.branch-location-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  background: #ffffff;
+  border: 1px solid #eae8e1;
+  border-radius: 15px;
+  padding: 30px;
+  position: relative;
+}
+
+.branch-location-icon {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  background: #f4efe5;
+  color: #a88d5d;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+}
+
+.branch-location-info > span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #a88d5d;
+  font-weight: 700;
+}
+
+.branch-location-info h3 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin: 9px 0;
+}
+
+.branch-location-info > p {
+  font-size: 13px;
+  color: #858585;
+}
+
+.branch-contact-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 18px;
+}
+
+.branch-contact-details span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #777777;
+}
+
+.branch-contact-details svg {
+  color: #a88d5d;
+}
+
+.branch-location-tag {
+  margin-left: auto;
+  align-self: flex-start;
+  padding: 8px 12px;
+  background: #f4efe5;
+  color: #a88d5d;
+  border-radius: 5px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+.app.dark-mode .branches-page {
+  background: #000000;
+  color: #f2f2f2;
+}
+
+.app.dark-mode .atm-card-section,
+.app.dark-mode .branch-location-card {
+  background: #111111;
+  border-color: #303030;
+}
+
+.app.dark-mode .atm-card-intro h2,
+.app.dark-mode .branch-location-info h3 {
+  color: #f2f2f2;
+}
+
+.app.dark-mode .atm-card-intro p,
+.app.dark-mode .branch-location-heading p,
+.app.dark-mode .branch-location-info > p {
+  color: #aaaaaa;
+}
+
+.app.dark-mode .atm-account-details {
+  border-color: #303030;
+}
+
+.app.dark-mode .atm-account-details h4 {
+  color: #f2f2f2;
+}
+
+.app.dark-mode .atm-account-details span {
+  color: #999999;
+}
+
+.app.dark-mode .branch-location-icon,
+.app.dark-mode .branch-location-tag {
+  background: #252119;
+  color: #c5aa78;
+}
+
+.app.dark-mode .branch-contact-details span {
+  color: #aaaaaa;
+}
+
+/* =========================================
+   TABLET & IPAD
+========================================= */
+
+@media (max-width: 1199px) {
+  .branches-content {
+    padding: 25px 22px 115px;
+  }
+
+  .atm-machine-section {
+    padding: 35px;
+    gap: 20px;
+  }
+}
+
+/* =========================================
+   SMALL TABLETS
+========================================= */
+
+@media (max-width: 767px) {
+  .branches-content {
+    padding: 20px 15px 120px;
+  }
+
+  .branches-heading h1 {
+    font-size: 31px;
+  }
+
+  .atm-card-section {
+    padding: 25px 15px;
+  }
+
+  .atm-card-intro h2 {
+    font-size: 25px;
+  }
+
+  .atm-card-face {
+    border-radius: 12px;
+  }
+
+  .atm-card-number {
+    letter-spacing: 1px;
+  }
+
+  .atm-account-details {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .atm-account-details > div {
+    padding: 10px 5px;
+  }
+
+  .atm-machine-section {
+    grid-template-columns: 1fr;
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  .atm-machine-text h2 {
+    font-size: 28px;
+  }
+
+  .atm-machine-text > p {
+    margin: auto;
+  }
+
+  .atm-features {
+    justify-items: center;
+  }
+
+  .branch-location-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 22px;
+    gap: 15px;
+  }
+
+  .branch-location-tag {
+    margin-left: 0;
+  }
+}
+
+/* =========================================
+   MOBILE PHONES
+========================================= */
+
+@media (max-width: 480px) {
+  .branches-content {
+    padding: 15px 12px 125px;
+  }
+
+  .branches-heading h1 {
+    font-size: 27px;
+  }
+
+  .atm-card-section {
+    padding: 22px 10px;
+  }
+
+  .atm-card-scene {
+    width: 100%;
+  }
+
+  .atm-card-front {
+    padding: 6%;
+  }
+
+  .atm-card-brand {
+    letter-spacing: 1.5px;
+  }
+
+  .atm-card-brand svg {
+    font-size: 15px;
+  }
+
+  .atm-card-wifi {
+    font-size: 16px;
+  }
+
+  .atm-card-chip {
+    width: 34px;
+    height: 26px;
+  }
+
+  .atm-card-number {
+    font-size: 10px;
+  }
+
+  .atm-card-bottom span,
+  .atm-card-security span {
+    font-size: 6px;
+  }
+
+  .atm-card-bottom h3 {
+    font-size: 8px;
+  }
+
+  .atm-card-back-details {
+    padding: 15px 6%;
+  }
+
+  .atm-card-signature div {
+    font-size: 9px;
+    padding: 7px;
+  }
+
+  .atm-card-back-footer {
+    font-size: 8px;
+  }
+
+  .atm-card-back-brand {
+    font-size: 9px;
+  }
+
+  .atm-machine-section {
+    padding: 25px 15px;
+  }
+
+  .atm-machine-text h2 {
+    font-size: 25px;
+  }
+
+  .branch-location-heading h2 {
+    font-size: 26px;
+  }
+
+  .branch-location-info h3 {
+    font-size: 20px;
+  }
+
+  .branch-contact-details {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* =========================================
+   TOUCHSCREEN CARD FLIP
+========================================= */
+
+@media (hover: none) {
+  .atm-flip-card:focus {
+    transform: rotateY(180deg);
+    outline: none;
+  }
+}

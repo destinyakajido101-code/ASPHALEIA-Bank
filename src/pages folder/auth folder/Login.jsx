@@ -4,9 +4,19 @@ import vaultImage from "../../assets folder/luxury-vault.jpg";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useDispatch } from "react-redux";
+import { useState } from "react";
+import Notification from "../../components folder/notification folder/Notification";
 import { login } from "../../features folder/auth folder/authSlice";
 
 function Login() {
+  const [showNotification, setShowNotification] = useState(false);
+
+  const [notificationData, setNotificationData] = useState({
+    type: "",
+    title: "",
+    message: "",
+  });
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -27,36 +37,63 @@ function Login() {
     validationSchema: validationSchema,
 
     onSubmit: (values) => {
-      const savedUser = JSON.parse(localStorage.getItem("asphaleiaAccount"));
+  const savedUser = JSON.parse(localStorage.getItem("asphaleiaAccount"));
 
-      if (
-        savedUser &&
-        savedUser.email === values.email &&
-        savedUser.password === values.password
-      ) {
-        const userWithBanking = {
-          ...savedUser,
-          balance: savedUser.balance ?? 0,
-          totalReceived: savedUser.totalReceived ?? 0,
-          totalTransferred: savedUser.totalTransferred ?? 0,
-        };
+  if (
+    savedUser &&
+    savedUser.email === values.email &&
+    savedUser.password === values.password
+  ) {
+    const userWithBanking = {
+      ...savedUser,
+      balance: savedUser.balance ?? 0,
+      totalReceived: savedUser.totalReceived ?? 0,
+      totalTransferred: savedUser.totalTransferred ?? 0,
+    };
 
-        localStorage.setItem(
-          "asphaleiaAccount",
-          JSON.stringify(userWithBanking),
-        );
+    localStorage.setItem(
+      "asphaleiaAccount",
+      JSON.stringify(userWithBanking),
+    );
 
-        dispatch(login(userWithBanking));
-        alert("Login successful!");
-        navigate("/dashboard");
-      } else {
-        alert("Invalid email or password");
-      }
-    },
+    dispatch(login(userWithBanking));
+
+    setNotificationData({
+      type: "success",
+      title: "Login Successful",
+      message: "Welcome back to ASPHALEIA Bank. Your account awaits you.",
+    });
+
+    setShowNotification(true);
+
+  } else {
+    setNotificationData({
+      type: "error",
+      title: "Login Failed",
+      message: "The email or password you entered is incorrect. Please try again.",
+    });
+
+    setShowNotification(true);
+  }
+},
   });
 
   return (
     <div className="login-page">
+
+      <Notification
+  isOpen={showNotification}
+  type={notificationData.type}
+  title={notificationData.title}
+  message={notificationData.message}
+  onClose={() => {
+    setShowNotification(false);
+
+    if (notificationData.type === "success") {
+      navigate("/dashboard");
+    }
+  }}
+/>
       {/* Left side - Branding */}
       <div className="login-brand-panel">
         <div className="login-brand">

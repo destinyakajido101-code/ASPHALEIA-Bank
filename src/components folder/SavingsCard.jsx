@@ -1,62 +1,77 @@
-
-import {
-    FaPiggyBank,
-    FaArrowRight
-} from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { FaPiggyBank, FaArrowRight } from "react-icons/fa";
 
 function SavingsCard() {
+  const navigate = useNavigate();
+  const user = useSelector((state) => state.auth.user);
 
-    return (
+  const totalSavings = Number(user?.savings ?? 0);
+  const savingsTarget = Number(user?.savingsTarget ?? 0);
 
-        <section className="savings-card">
+  const progress =
+    savingsTarget > 0 ? Math.min((totalSavings / savingsTarget) * 100, 100) : 0;
 
-            <div className="savings-heading">
+  return (
+    <section className="savings-card">
+      <div className="savings-heading">
+        <div>
+          <FaPiggyBank />
+          <h3>My Savings</h3>
+        </div>
 
-                <div>
-                    <FaPiggyBank />
-                    <h3>My Savings</h3>
-                </div>
+        <button>
+          <FaArrowRight  onClick={() => navigate("/savings")} />
+        </button>
+      </div>
 
-                <button>
-                    <FaArrowRight />
-                </button>
+      <div className="savings-details">
+        <p>Total Savings</p>
 
-            </div>
+        <h2>
+          {" "}
+          ₦
+          {totalSavings.toLocaleString("en-NG", {
+            minimumFractionDigits: 2,
+          })}{" "}
+        </h2>
 
-            <div className="savings-details">
+        <span>Target: ₦{savingsTarget.toLocaleString("en-NG")}</span>
+      </div>
 
-                <p>Total Savings</p>
+      <div className="savings-progress">
+        <div className="progress-info">
+          <span>Goal Progress</span>
+          <span>{Math.round(progress)}%</span>
+        </div>
 
-                <h2>₦5,500,000.00</h2>
+        <div className="dashboard-circle">
+          <svg viewBox="0 0 120 120">
+            <circle className="dashboard-circle-bg" cx="60" cy="60" r="48" />
 
-                <span>Target: ₦10,000,000.00</span>
+            <circle
+              className="dashboard-circle-fill"
+              cx="60"
+              cy="60"
+              r="48"
+              style={{
+                strokeDasharray: 301.59,
+                strokeDashoffset: 301.59 - (301.59 * progress) / 100,
+              }}
+            />
+          </svg>
 
-            </div>
+          <div className="dashboard-circle-content">
+            <span>{Math.round(progress)}%</span>
+          </div>
+        </div>
+      </div>
 
-            <div className="savings-progress">
-
-                <div className="progress-info">
-                    <span>Goal Progress</span>
-                    <span>55%</span>
-                </div>
-
-                <div className="progress">
-                    <div
-                        className="progress-bar"
-                        style={{ width: "55%" }}
-                    ></div>
-                </div>
-
-            </div>
-
-            <button className="savings-button">
-                View Savings Details
-            </button>
-
-        </section>
-
-    );
-
+      <button className="savings-button" onClick={() => navigate("/savings")}>
+        View Savings Details
+      </button>
+    </section>
+  );
 }
 
 export default SavingsCard;

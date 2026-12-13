@@ -1,82 +1,49 @@
-
-import {
-    FaUserCircle,
-    FaPlus,
-    FaArrowRight
-} from "react-icons/fa";
+import { FaUserCircle, FaPlus, FaArrowRight } from "react-icons/fa";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 function RecentContacts() {
+  const beneficiaries = useSelector((state) => state.beneficiary.beneficiaries);
+    const navigate = useNavigate();
 
-    return (
+  return (
+    <section className="recent-contacts">
+      {/* Heading */}
+      <div className="contacts-heading">
+        <div>
+          <h3>Recent Contacts</h3>
+          <p>Your frequently used beneficiaries.</p>
+        </div>
 
-        <section className="recent-contacts">
+        <button onClick={() => navigate("/contacts")}>
+          View All
+          <FaArrowRight />
+        </button>
+      </div>
 
-            {/* Heading */}
-            <div className="contacts-heading">
+      {/* Contact list */}
 
-                <div>
-                    <h3>Recent Contacts</h3>
-                    <p>Your frequently used beneficiaries.</p>
-                </div>
+      <div className="contacts-list">
+        {beneficiaries.length > 0 ? (
+          beneficiaries.slice(0,3).map((person) => (
+            <div className="contact-item" key={person.id}>
+              <FaUserCircle className="contact-avatar" />
 
-                <button>
-                    View All
-                    <FaArrowRight />
-                </button>
-
+              <div>
+                <h5>{person.fullname}</h5>
+                <p>{person.bank}</p>
+                <p>{person.accountNumber}</p>
+              </div>
             </div>
+          ))
+        ) : (
+          <p>No recent beneficiaries yet.</p>
+        )}
+      </div>
 
-            {/* Contact list */}
-            <div className="contacts-list">
-
-                <div className="contact-item">
-                    <FaUserCircle className="contact-avatar" />
-
-                    <div>
-                        <h5>Rosemary Akajido</h5>
-                        <p>Access Bank</p>
-                    </div>
-                </div>
-
-                <div className="contact-item">
-                    <FaUserCircle className="contact-avatar" />
-
-                    <div>
-                        <h5>Big Lion Elvis</h5>
-                        <p>GTBank</p>
-                    </div>
-                </div>
-
-                <div className="contact-item">
-                    <FaUserCircle className="contact-avatar" />
-
-                    <div>
-                        <h5>Boniface Akajido</h5>
-                        <p>Zenith Bank</p>
-                    </div>
-                </div>
-
-                <div className="contact-item">
-                    <FaUserCircle className="contact-avatar" />
-
-                    <div>
-                        <h5>Solomon Akajido</h5>
-                        <p>UBA</p>
-                    </div>
-                </div>
-
-            </div>
-
-            {/* Add beneficiary */}
-            <button className="add-contact-btn">
-                <FaPlus />
-                Add New Beneficiary
-            </button>
-
-        </section>
-
-    );
-
+     
+    </section>
+  );
 }
 
 export default RecentContacts;

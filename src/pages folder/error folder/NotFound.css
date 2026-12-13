@@ -1,0 +1,146 @@
+
+.notfound-page {
+  min-height: 100vh;
+  background: #202329;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 35px 25px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* BRAND */
+.notfound-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #d4af37;
+}
+
+.notfound-brand svg {
+  font-size: 25px;
+}
+
+.notfound-brand h2 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  letter-spacing: 4px;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* MAIN CONTENT */
+.notfound-content {
+  max-width: 650px;
+  margin: 50px auto;
+  position: relative;
+  z-index: 2;
+}
+
+.notfound-label {
+  color: #d4af37;
+  font-size: 12px;
+  letter-spacing: 5px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.notfound-content h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(120px, 22vw, 230px);
+  line-height: 1;
+  font-weight: 400;
+  color: #d4af37;
+  margin: 0;
+}
+
+.notfound-content h2 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.notfound-description {
+  max-width: 480px;
+  margin: 0 auto 30px;
+  color: #b9bbc0;
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* BUTTON */
+.notfound-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 25px;
+  background: #d4af37;
+  color: #202329;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.notfound-button:hover {
+  background: #e5c65e;
+  color: #202329;
+  transform: translateY(-3px);
+}
+
+/* FOOTER */
+.notfound-footer {
+  color: #999ba0;
+  font-size: 11px;
+  line-height: 2;
+}
+
+.notfound-footer p {
+  color: #d4af37;
+  letter-spacing: 1px;
+}
+
+/* TABLET AND MOBILE */
+@media (max-width: 768px) {
+  .notfound-page {
+    padding: 30px 20px;
+  }
+
+  .notfound-content h2 {
+    font-size: 26px;
+  }
+
+  .notfound-description {
+    font-size: 13px;
+  }
+
+  .notfound-footer {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .notfound-brand h2 {
+    font-size: 19px;
+  }
+
+  .notfound-content h2 {
+    font-size: 23px;
+  }
+
+  .notfound-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .notfound-button {
+    padding: 13px 20px;
+  }
+}

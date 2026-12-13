@@ -9,6 +9,7 @@ import {
   FaArrowDown,
   FaPlus,
   FaWallet,
+  FaCopy,
 } from "react-icons/fa";
 
 function AccountOverview() {
@@ -16,6 +17,7 @@ function AccountOverview() {
   const navigate = useNavigate();
 
   const [showBalance, setShowBalance] = useState(true);
+  const [showDetails, setShowDetails] = useState(false);
 
   const balance = Number(user?.balance ?? 0).toLocaleString("en-NG", {
     minimumFractionDigits: 2,
@@ -31,7 +33,7 @@ function AccountOverview() {
     <section className="account-overview">
       {/* Welcome message */}
       <div className="welcome-section">
-        <h2>Welcome, {user?.fullname || "Customer"}</h2>
+        <h2>Welcome, {user?.fullname?.split(" ")[0] || "Member"}</h2>
         <p>Here is your financial overview today.</p>
       </div>
 
@@ -53,13 +55,13 @@ function AccountOverview() {
 
         {/* Quick actions */}
         <div className="quick-actions">
-          <button>
+          <button onClick={() => navigate("/transfer")}>
             <FaArrowUp /> Send
           </button>
           <button onClick={() => navigate("/add-money")}>
-    <FaPlus /> Add Money
-</button>
-          <button>
+            <FaPlus /> Add Money
+          </button>
+          <button onClick={() => setShowDetails(true)}>
             <FaWallet /> Details
           </button>
         </div>
@@ -77,6 +79,52 @@ function AccountOverview() {
           <h4>₦{transferred}</h4>
         </div>
       </div>
+      {showDetails && (
+        <div className="account-details-overlay">
+          <div className="account-details-modal">
+            <div className="details-header">
+              <h3>Account Details</h3>
+              <div className="details-content">
+                <div className="details-item">
+                  <p>Account Holder</p>
+                  <h4>{user?.fullname || "Not available"}</h4>
+                </div>
+
+                <div className="details-item">
+                  <p>Account Number</p>
+
+                  <div className="account-number-copy">
+                    <h4>{user?.accountNumber || "Not available"}</h4>
+
+                    <button
+                      onClick={() => {
+                        navigator.clipboard.writeText(
+                          user?.accountNumber || "",
+                        );
+                        alert("Account number copied!");
+                      }}
+                    >
+                      <FaCopy />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="details-item">
+                  <p>Bank Name</p>
+                  <h4>ASPHALEIA Bank</h4>
+                </div>
+
+                <div className="details-item">
+                  <p>Account Type</p>
+                  <h4>Savings Account</h4>
+                </div>
+              </div>
+
+              <button onClick={() => setShowDetails(false)}>&times;</button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

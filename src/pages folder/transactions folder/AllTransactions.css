@@ -1,0 +1,204 @@
+
+/* =================================
+   VIEW TRANSFER TEXT LINK
+================================= */
+
+.view-transfer-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: transparent;
+    color: #a68a55;
+
+    border: none;
+    padding: 8px 5px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.view-transfer-link svg {
+    font-size: 11px;
+    transition: transform 0.3s ease;
+}
+
+.view-transfer-link:hover {
+    color: #292929;
+}
+
+.view-transfer-link:hover svg {
+    transform: translateX(4px);
+}
+
+
+/* =================================
+   MODAL BACKGROUND / OVERLAY
+================================= */
+
+.transfer-modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
+
+    z-index: 3000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    overflow-y: auto;
+}
+
+
+/* =================================
+   MODAL CONTAINER
+================================= */
+
+.transfer-modal {
+    position: relative;
+
+    width: 100%;
+    max-width: 650px;
+    max-height: 92vh;
+
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 25px;
+
+    overflow-y: auto;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =================================
+   CLOSE BUTTON
+================================= */
+
+.close-transfer-modal {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #eeeeee;
+    color: #292929;
+
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 5;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.close-transfer-modal:hover {
+    background: #292929;
+    color: #ffffff;
+}
+
+
+/* =================================
+   DOWNLOAD RECEIPT BUTTON
+================================= */
+
+.download-transfer-receipt {
+    width: 100%;
+    padding: 14px;
+
+    margin-top: 20px;
+
+    background: #292929;
+    color: #d8bd83;
+
+    border: 1px solid #b99b60;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.download-transfer-receipt:hover {
+    background: #b99b60;
+    color: #171717;
+}
+
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 991px) {
+
+    .view-transfer-link {
+        font-size: 12px;
+        gap: 6px;
+    }
+
+    .transfer-modal {
+        max-width: 600px;
+    }
+}
+
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 576px) {
+
+    .view-transfer-link {
+        font-size: 11px;
+        gap: 5px;
+        padding: 6px 2px;
+    }
+
+    .view-transfer-link svg {
+        font-size: 10px;
+    }
+
+    .transfer-modal-overlay {
+        padding: 10px;
+        align-items: center;
+    }
+
+    .transfer-modal {
+        padding: 15px;
+        border-radius: 12px;
+        max-height: 90vh;
+    }
+
+    .close-transfer-modal {
+        top: 8px;
+        right: 8px;
+
+        width: 30px;
+        height: 30px;
+
+        font-size: 21px;
+    }
+
+    .download-transfer-receipt {
+        padding: 12px;
+        font-size: 13px;
+    }
+}
+

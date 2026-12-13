@@ -11,33 +11,115 @@ import ProtectedRoute from "./components folder/ProtectedRoute";
 import Profile from "./pages folder/profile folder/Profile.jsx";
 import AddMoney from "./pages folder/transactions folder/AddMoney.jsx";
 import AllTransactions from "./pages folder/transactions folder/AllTransactions.jsx";
+import Savings from "./pages folder/Savings";
+import Transfer from "./pages folder/transfer folder/Transfer.jsx";
+import TransferReceipt from "./pages folder/transfer folder/TransferReceipt.jsx";
+import Contacts from "./pages folder/contacts folder/Contacts.jsx";
+import About from "./pages folder/about folder/About.jsx";
+import Branches from "./pages folder/branches folder/Branches.jsx";
+import Welcome from "./pages folder/welcome temp/Welcome.jsx";
+import NotFound from "./pages folder/error folder/NotFound.jsx";
 
 function App() {
   const darkMode = useSelector((state) => state.theme.darkMode);
 
   return (
     <div className={darkMode ? "app dark-mode" : "app light-mode"}>
-
-
       <Routes>
-        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="/" element={<Welcome />} />
 
         <Route path="/login" element={<Login />} />
 
-        <Route  path="/dashboard" element={ <ProtectedRoute> <Dashboard /> </ProtectedRoute>}
-         />
-
         <Route path="/register" element={<Register />} />
+
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              {" "}
+              <Dashboard />{" "}
+            </ProtectedRoute>
+          }
+        />
+
 
         <Route path="/forgot-password" element={<ForgotPassword />} />
 
-        <Route  path="/profile"  element={ <ProtectedRoute> <Profile /></ProtectedRoute>  }
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          }
         />
-        <Route  path="/add-money"  element={ <ProtectedRoute> <AddMoney /></ProtectedRoute>  }
+        <Route
+          path="/add-money"
+          element={
+            <ProtectedRoute>
+              <AddMoney />
+            </ProtectedRoute>
+          }
         />
-        <Route path="/transactions" element={ <ProtectedRoute> <AllTransactions /></ProtectedRoute>}
+        <Route
+          path="/transactions"
+          element={
+            <ProtectedRoute>
+              <AllTransactions />
+            </ProtectedRoute>
+          }
         />
-        
+        <Route
+          path="/savings"
+          element={
+            <ProtectedRoute>
+              <Savings />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/transfer"
+          element={
+            <ProtectedRoute>
+              <Transfer />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/transfer-receipt"
+          element={
+            <ProtectedRoute>
+              <TransferReceipt />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/contacts"
+          element={
+            <ProtectedRoute>
+              <Contacts />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/about"
+          element={
+            <ProtectedRoute>
+              <About />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/branches"
+          element={
+            <ProtectedRoute>
+              <Branches />
+            </ProtectedRoute>
+          }
+        />
+
+          <Route path="*" element={<NotFound />} />
       </Routes>
     </div>
   );

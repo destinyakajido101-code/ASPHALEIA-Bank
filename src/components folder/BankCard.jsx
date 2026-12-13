@@ -5,7 +5,12 @@ import {
     FaLock
 } from "react-icons/fa";
 
+import { useSelector } from "react-redux";
+
 function BankCard() {
+
+    // Get the logged-in user's details from Redux
+    const user = useSelector((state) => state.auth.user);
 
     return (
 
@@ -42,7 +47,7 @@ function BankCard() {
 
                     <div>
                         <p>CARD HOLDER</p>
-                        <h5>ALEX MORGAN</h5>
+                        <h5>{user?.fullname || "ASPHALEIA Member"}</h5>
                     </div>
 
                     <div>

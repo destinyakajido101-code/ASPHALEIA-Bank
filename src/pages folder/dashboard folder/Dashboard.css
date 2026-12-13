@@ -1,0 +1,134 @@
+
+/* =================================
+   BRANCHES AND ABOUT PREVIEW CARDS
+================================= */
+
+.dashboard-extra-sections {
+    margin-top: 30px;
+    margin-bottom: 35px;
+    display: none;
+}
+
+.dashboard-info-card {
+    height: 100%;
+    min-height: 210px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e9e6df;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-info-card h4 {
+    color: #242424;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.dashboard-info-card p {
+    color: #777777;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.dashboard-info-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dashboard-info-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    background: #252525;
+    color: #d6bd83;
+    border: 1px solid #252525;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.dashboard-info-button:hover {
+    background: #d6bd83;
+    color: #252525;
+    border-color: #d6bd83;
+}
+
+/* =================================
+   TABLET AND IPAD
+   SHOW THE PREVIEW CARDS
+================================= */
+
+@media (min-width: 768px) and (max-width: 1199px) {
+    .dashboard-extra-sections {
+        display: flex;
+        row-gap: 20px;
+    }
+}
+
+/* =================================
+   MOBILE PHONES
+   SHOW THE PREVIEW CARDS
+================================= */
+
+@media (max-width: 767px) {
+    .dashboard-extra-sections {
+        display: flex;
+        row-gap: 18px;
+        margin-top: 20px;
+        margin-bottom: 65px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .dashboard-info-card {
+        min-height: auto;
+        padding: 23px 20px ;
+    }
+
+    .dashboard-info-card h4 {
+        font-size: 17px;
+    }
+
+    .dashboard-info-card p {
+        font-size: 13px;
+    }
+
+    .dashboard-info-button {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+}
+
+/* =================================
+   DARK MODE
+================================= */
+
+.app.dark-mode .dashboard-info-card {
+    background: #171717;
+    border-color: #303030;
+}
+
+.app.dark-mode .dashboard-info-card h4 {
+    color: #ffffff;
+}
+
+.app.dark-mode .dashboard-info-card p {
+    color: #b5b5b5;
+}
+
+.app.dark-mode .dashboard-info-button {
+    background: #d6bd83;
+    color: #252525;
+    border-color: #d6bd83;
+}

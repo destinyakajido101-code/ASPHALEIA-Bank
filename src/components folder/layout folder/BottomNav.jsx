@@ -1,28 +1,29 @@
+
 import { FaHome, FaExchangeAlt, FaChartLine, FaUser } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 function BottomNav() {
   return (
     <nav className="bottom-nav">
-      <Link to="/dashboard">
+      <NavLink to="/dashboard">
         <FaHome />
         <span>Home</span>
-      </Link>
+      </NavLink>
 
-      <Link to="/transfers">
+      <NavLink to="/transfer">
         <FaExchangeAlt />
         <span>Transfer</span>
-      </Link>
+      </NavLink>
 
-      <Link to="/transactions">
+      <NavLink to="/transactions">
         <FaChartLine />
         <span>Activity</span>
-      </Link>
+      </NavLink>
 
-      <Link to="/profile">
+      <NavLink to="/profile">
         <FaUser />
         <span>Profile</span>
-      </Link>
+      </NavLink>
     </nav>
   );
 }
