@@ -1,5 +1,7 @@
-
 import { Link } from "react-router-dom";
+
+import { setTransactions } from "../../features folder/transaction folder/transactionSlice";
+import { setBeneficiaries } from "../../features folder/beneficiary folder/beneficiarySlice";
 
 import {
   FaCrown,
@@ -23,13 +25,21 @@ function Sidebar() {
   const navigate = useNavigate();
 
   const handleLogout = () => {
+    // Clear the previous user's transactions
+    dispatch(setTransactions([]));
+
+    // Clear the previous user's beneficiaries
+    dispatch(setBeneficiaries([]));
+
+    // Log out the user
     dispatch(logout());
+
+    // Return to the login page
     navigate("/login");
   };
 
   return (
     <aside className="sidebar">
-
       {/* Brand */}
       <div className="sidebar-brand">
         <FaCrown className="brand-icon" />
@@ -39,12 +49,11 @@ function Sidebar() {
 
       {/* Navigation */}
       <nav className="sidebar-nav">
-
         <Link to="/dashboard">
           <FaHome /> Dashboard
         </Link>
 
-        <Link to="/about" >
+        <Link to="/about">
           <FaInfoCircle /> About
         </Link>
 
@@ -71,7 +80,6 @@ function Sidebar() {
         <Link to="/profile">
           <FaUser /> Profile
         </Link>
-
       </nav>
 
       {/* Membership */}
@@ -86,7 +94,6 @@ function Sidebar() {
           <FaSignOutAlt /> Sign Out
         </Link>
       </div>
-
     </aside>
   );
 }

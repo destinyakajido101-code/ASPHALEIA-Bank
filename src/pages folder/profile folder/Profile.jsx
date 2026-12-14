@@ -7,8 +7,8 @@ import BottomNav from "../../components folder/layout folder/BottomNav.jsx";
 import { toggleTheme } from "../../features folder/theme folder/themeSlice";
 import { useNavigate } from "react-router-dom";
 import { logout } from "../../features folder/auth folder/authSlice";
-
-
+import { setTransactions } from "../../features folder/transaction folder/transactionSlice";
+import { setBeneficiaries } from "../../features folder/beneficiary folder/beneficiarySlice";
 
 function Profile() {
   const dispatch = useDispatch();
@@ -71,6 +71,7 @@ function Profile() {
 
   const [formData, setFormData] = useState({
     fullname: user.fullname,
+    email: user.email,
     phone: user.phone || "",
   });
 
@@ -84,9 +85,72 @@ function Profile() {
   };
 
   const handleSave = () => {
-    dispatch(updateProfile(formData));
+    const newEmail = formData.email.trim().toLowerCase();
+    const oldEmail = user.email.trim().toLowerCase();
+
+    // Check that the email is valid
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
+      alert("Please enter a valid email address.");
+      return;
+    }
+
+    // Get all registered accounts
+    const accounts = JSON.parse(
+      localStorage.getItem("asphaleiaAccounts") || "[]",
+    );
+
+    // Check whether another account already uses this email
+    const emailExists = accounts.some(
+      (account) =>
+        account.email.toLowerCase() === newEmail &&
+        account.email.toLowerCase() !== oldEmail,
+    );
+
+    if (emailExists) {
+      alert(
+        "This email address is already registered. Please use another email.",
+      );
+      return;
+    }
+
+    // If the email changes, move the user's saved data to the new email key
+    if (oldEmail !== newEmail) {
+      const storageKeys = [
+        "asphaleiaTransactions",
+        "asphaleiaBeneficiaries",
+        "asphaleiaPoints",
+        "asphaleiaRedeemedRewards",
+      ];
+
+      storageKeys.forEach((key) => {
+        const oldKey = `${key}_${oldEmail}`;
+        const newKey = `${key}_${newEmail}`;
+
+        const savedData = localStorage.getItem(oldKey);
+
+        if (savedData !== null) {
+          localStorage.setItem(newKey, savedData);
+          localStorage.removeItem(oldKey);
+        }
+      });
+    }
+
+    // Save the updated profile
+    dispatch(
+      updateProfile({
+        ...formData,
+        email: newEmail,
+      }),
+    );
+
+    setFormData({
+      ...formData,
+      email: newEmail,
+    });
 
     setEditMode(false);
+
+    alert("Your profile has been updated successfully.");
   };
 
   const handleImageChange = (e) => {
@@ -108,9 +172,12 @@ function Profile() {
   };
 
   const handleLogout = () => {
+    dispatch(setTransactions([]));
+    dispatch(setBeneficiaries([]));
     dispatch(logout());
+
     navigate("/login");
-};
+  };
 
   return (
     <div className="container-fluid">
@@ -177,8 +244,20 @@ function Profile() {
                 </div>
 
                 <div className="profile-info-item">
-                  <label>Email Address</label>
-                  <p>{user.email}</p>
+                  <div className="profile-info-item">
+                    <label>Email Address</label>
+
+                    {editMode ? (
+                      <input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                      />
+                    ) : (
+                      <p>{user.email}</p>
+                    )}
+                  </div>
                 </div>
 
                 <div className="profile-info-item">
@@ -314,12 +393,10 @@ function Profile() {
                 </div>
               </div>
             </div>
-               
-               <div className="profile-logout">
-    <button onClick={handleLogout}>
-        Sign Out
-    </button>
-</div>
+
+            <div className="profile-logout">
+              <button onClick={handleLogout}>Sign Out</button>
+            </div>
           </div>
         </div>
       </div>

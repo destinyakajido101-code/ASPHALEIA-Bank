@@ -1,6 +1,32 @@
 
 import { createSlice } from "@reduxjs/toolkit";
 
+// Get all registered accounts
+const savedAccounts = JSON.parse(
+    localStorage.getItem("asphaleiaAccounts") || "[]"
+);
+
+// Migrate the old single account if one exists
+const oldAccount = JSON.parse(
+    localStorage.getItem("asphaleiaAccount") || "null"
+);
+
+if (oldAccount) {
+    const accountExists = savedAccounts.some(
+        (user) => user.email === oldAccount.email
+    );
+
+    if (!accountExists) {
+        savedAccounts.push(oldAccount);
+
+        localStorage.setItem(
+            "asphaleiaAccounts",
+            JSON.stringify(savedAccounts)
+        );
+    }
+}
+
+// Get the current login session
 const savedSession = localStorage.getItem("asphaleiaSession");
 
 const initialState = {
@@ -10,6 +36,7 @@ const initialState = {
 const authSlice = createSlice({
     name: "auth",
     initialState,
+
     reducers: {
         login: (state, action) => {
             state.user = action.payload;
@@ -26,31 +53,41 @@ const authSlice = createSlice({
             localStorage.removeItem("asphaleiaSession");
         },
 
-        updateProfile: (state, action) => {
-    state.user = {
+        
+     updateProfile: (state, action) => {
+       // Keep the old email before updating the profile
+      const oldEmail = state.user.email;
+
+      // Update the logged-in user's information
+     state.user = {
         ...state.user,
         ...action.payload
-    };
+      };
 
-    localStorage.setItem(
+      // Save the updated login session
+     localStorage.setItem(
         "asphaleiaSession",
         JSON.stringify(state.user)
-    );
+     );
 
-    const savedAccount = localStorage.getItem("asphaleiaAccount");
+      // Get all registered accounts
+     const accounts = JSON.parse(
+        localStorage.getItem("asphaleiaAccounts") || "[]"
+     );
 
-    if (savedAccount) {
-        const account = JSON.parse(savedAccount);
+     // Find the account using its OLD email
+     const updatedAccounts = accounts.map((account) =>
+        account.email === oldEmail
+            ? { ...account, ...action.payload }
+            : account
+     );
 
-        localStorage.setItem(
-            "asphaleiaAccount",
-            JSON.stringify({
-                ...account,
-                ...action.payload
-            })
-        );
-    }
-},
+     localStorage.setItem(
+        "asphaleiaAccounts",
+        JSON.stringify(updatedAccounts)
+     );
+     }
+
     }
 });
 

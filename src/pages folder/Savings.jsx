@@ -60,7 +60,7 @@ function Savings() {
 
     const newTransaction = {
       id: Date.now(),
-      type: action === "add" ? "transfer" : "deposit",
+      type: action === "add" ? "savings" : "withdrawal",
       description:
         action === "add" ? "Added to Savings" : "Withdrawn from Savings",
       amount: savingsAmount,
@@ -70,14 +70,6 @@ function Savings() {
 
     dispatch(addTransaction(newTransaction));
 
-    const savedTransactions = JSON.parse(
-      localStorage.getItem("asphaleiaTransactions") || "[]",
-    );
-
-    localStorage.setItem(
-      "asphaleiaTransactions",
-      JSON.stringify([newTransaction, ...savedTransactions]),
-    );
 
     setAmount("");
     setAction("");

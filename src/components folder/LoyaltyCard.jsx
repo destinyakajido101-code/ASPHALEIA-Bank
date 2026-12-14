@@ -1,23 +1,46 @@
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { addTransaction } from "../features folder/transaction folder/transactionSlice";
-import { useState } from "react";
-
+import { useState, useEffect } from "react";
 import { FaCrown, FaGift, FaArrowRight, FaWallet, FaGem } from "react-icons/fa";
 
 function LoyaltyCard() {
   const dispatch = useDispatch();
+
+  const user = useSelector((state) => state.auth.user);
+
+const userEmail = user?.email?.trim().toLowerCase();
+
+const pointsKey = `asphaleiaPoints_${userEmail}`;
+const redeemedRewardsKey = `asphaleiaRedeemedRewards_${userEmail}`;
+
+useEffect(() => {
+  if (!userEmail) return;
+
+  const savedPoints = localStorage.getItem(pointsKey);
+  const savedRewards = JSON.parse(
+    localStorage.getItem(redeemedRewardsKey) || "[]"
+  );
+
+  setPoints(savedPoints !== null ? Number(savedPoints) : 24850);
+  setRedeemedRewards(savedRewards);
+
+}, [userEmail]);
 
   const [showRewards, setShowRewards] = useState(false);
   const [selectedReward, setSelectedReward] = useState(null);
   const [message, setMessage] = useState("");
 
   const [points, setPoints] = useState(() => {
-    return Number(localStorage.getItem("asphaleiaPoints")) || 24850;
-  });
+  const savedPoints = localStorage.getItem(pointsKey);
+
+  return savedPoints !== null ? Number(savedPoints) : 24850;
+});
 
   const [redeemedRewards, setRedeemedRewards] = useState(() => {
-    return JSON.parse(localStorage.getItem("asphaleiaRedeemedRewards") || "[]");
-  });
+  return JSON.parse(
+    localStorage.getItem(redeemedRewardsKey) || "[]"
+  );
+});
 
   const rewards = [
     {
@@ -61,28 +84,26 @@ function LoyaltyCard() {
 
     dispatch(addTransaction(newTransaction));
 
-    // Save transaction to localStorage
-    const savedTransactions = JSON.parse(
-      localStorage.getItem("asphaleiaTransactions") || "[]",
-    );
+   
 
-    localStorage.setItem(
-      "asphaleiaTransactions",
-      JSON.stringify([newTransaction, ...savedTransactions]),
-    );
+    const newPoints = points - selectedReward.cost;
 
-    setPoints(points - selectedReward.cost);
+const updatedRedeemedRewards = [
+  ...redeemedRewards,
+  selectedReward.id,
+];
 
-    setRedeemedRewards([...redeemedRewards, selectedReward.id]);
+setPoints(newPoints);
+setRedeemedRewards(updatedRedeemedRewards);
 
-    setMessage(`${selectedReward.name} redeemed successfully!`);
+localStorage.setItem(pointsKey, newPoints);
 
-    localStorage.setItem("asphaleiaPoints", points - selectedReward.cost);
+localStorage.setItem(
+  redeemedRewardsKey,
+  JSON.stringify(updatedRedeemedRewards)
+);
 
-    localStorage.setItem(
-      "asphaleiaRedeemedRewards",
-      JSON.stringify([...redeemedRewards, selectedReward.id]),
-    );
+setMessage(`${selectedReward.name} redeemed successfully!`);
 
     setSelectedReward(null);
   }

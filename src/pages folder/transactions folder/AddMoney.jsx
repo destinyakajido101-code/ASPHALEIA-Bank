@@ -61,15 +61,6 @@ const [notificationData, setNotificationData] = useState({
 
   dispatch(addTransaction(newTransaction));
 
-  const oldTransactions = JSON.parse(
-    localStorage.getItem("asphaleiaTransactions") || "[]",
-  );
-
-  localStorage.setItem(
-    "asphaleiaTransactions",
-    JSON.stringify([newTransaction, ...oldTransactions]),
-  );
-
   setAmount("");
 
   setNotificationData({
@@ -82,6 +73,8 @@ const [notificationData, setNotificationData] = useState({
 };
 
   return (
+
+    
     <div className="add-money-page">
       <Notification
   isOpen={showNotification}

@@ -12,6 +12,7 @@ import {
   FaCopy,
 } from "react-icons/fa";
 
+
 function AccountOverview() {
   const user = useSelector((state) => state.auth.user);
   const navigate = useNavigate();
@@ -21,6 +22,7 @@ function AccountOverview() {
 
   const balance = Number(user?.balance ?? 0).toLocaleString("en-NG", {
     minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   });
 
   const received = Number(user?.totalReceived ?? 0).toLocaleString("en-NG");

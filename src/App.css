@@ -541,6 +541,67 @@ body {
 }
 
 
+/* =================================
+   DASHBOARD HEADER - DARK MODE
+================================= */
+
+.app.dark-mode .dashboard-header {
+  background: #17191c;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+/* MOBILE BRAND */
+
+.app.dark-mode .mobile-brand h2 {
+  color: #f1eee7;
+}
+
+/* DATE AND SECURITY */
+
+.app.dark-mode .header-date {
+  color: #f1eee7;
+}
+
+.app.dark-mode .header-security {
+  color: #a5a5a5;
+}
+
+/* HEADER ACTIONS */
+
+.app.dark-mode .theme-toggle,
+.app.dark-mode .notification-btn {
+  background: #292c30;
+  color: #d4af37;
+}
+
+.app.dark-mode .theme-toggle:hover,
+.app.dark-mode .notification-btn:hover {
+  background: #d4af37;
+  color: #202329;
+}
+
+/* NOTIFICATION DOT */
+
+.app.dark-mode .notification-dot {
+  border-color: #17191c;
+}
+
+/* USER PROFILE */
+
+.app.dark-mode .header-profile {
+  color: #f1eee7;
+}
+
+.app.dark-mode .header-profile h6 {
+  color: #a5a5a5;
+}
+
+.app.dark-mode .header-profile p {
+  color: #f1eee7;
+}
+
+
+
 /* ACCOUNT OVERVIEW */
 .account-overview {
   display: flex;

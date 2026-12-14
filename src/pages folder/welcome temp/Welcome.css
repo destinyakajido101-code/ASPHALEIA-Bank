@@ -168,6 +168,7 @@
   margin-bottom: 35px;
 }
 
+
 /* Buttons */
 
 .welcome-buttons {
@@ -182,14 +183,20 @@
   text-decoration: none;
   padding: 15px 25px;
   font-size: 12px;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
   transition: 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
+
+/* Create Account Button */
 
 .welcome-create {
   background: #d6bd83;
   color: #171817;
-  display: flex;
-  align-items: center;
+  border: 1px solid #d6bd83;
   gap: 15px;
 }
 
@@ -199,7 +206,10 @@
   transform: translateY(-3px);
 }
 
+/* Sign In Button */
+
 .welcome-login {
+  background: transparent;
   border: 1px solid #77766f;
   color: #f5f1e8;
 }
@@ -207,7 +217,18 @@
 .welcome-login:hover {
   border-color: #d6bd83;
   color: #d6bd83;
+  transform: translateY(-3px);
 }
+
+/* Disabled buttons during loading */
+
+.welcome-create:disabled,
+.welcome-login:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
 
 /* Security footer */
 
