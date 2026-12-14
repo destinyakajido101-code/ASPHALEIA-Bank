@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 import { updateProfile } from "../../features folder/auth folder/authSlice";
 import { addTransaction } from "../../features folder/transaction folder/transactionSlice";
@@ -17,6 +17,7 @@ function Transfer() {
   const user = useSelector((state) => state.auth.user);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [accountNumber, setAccountNumber] = useState("");
   const [bank, setBank] = useState("");
@@ -46,6 +47,31 @@ function Transfer() {
     kuda: "Kuda",
     opay: "Opay",
   };
+  useEffect(() => {
+  const selectedBeneficiary = location.state?.beneficiary;
+
+  if (!selectedBeneficiary) return;
+
+  const bankCodes = {
+    "Access Bank": "access",
+    GTBank: "gtbank",
+    "Zenith Bank": "zenith",
+    UBA: "uba",
+    Opay: "opay",
+    Moniepoint: "moniepoint",
+    Palmpay: "palmpay",
+    Kuda: "kuda",
+  };
+
+  setAccountNumber(String(selectedBeneficiary.accountNumber || ""));
+  setAccountName(selectedBeneficiary.fullname || "");
+  setBank(bankCodes[selectedBeneficiary.bank] || "");
+
+  setAmount("");
+  setDescription("");
+  setErrors({});
+  setStep("form");
+}, [location.state]);
 
   const handleContinue = (e) => {
     e.preventDefault();

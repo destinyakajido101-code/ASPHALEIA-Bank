@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FaUserCircle, FaSearch } from "react-icons/fa";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 import Sidebar from "../../components folder/layout folder/Sidebar.jsx";
 import Header from "../../components folder/layout folder/Header.jsx";
@@ -9,6 +10,8 @@ import BottomNav from "../../components folder/layout folder/BottomNav.jsx";
 import "./Contacts.css";
 
 function Contacts() {
+  const navigate = useNavigate();
+
   const beneficiaries = useSelector(
     (state) => state.beneficiary.beneficiaries
   );
@@ -64,35 +67,59 @@ function Contacts() {
             </div>
 
             {/* CONTACTS LIST */}
-            <div className="all-contacts-list">
-              {filteredBeneficiaries.length > 0 ? (
-                filteredBeneficiaries.map((person) => (
-                  <div className="all-contact-item" key={person.id}>
-                    <FaUserCircle className="all-contact-avatar" />
+               {/* CONTACTS LIST */}
+<div className="all-contacts-list">
+  {filteredBeneficiaries.length > 0 ? (
+    filteredBeneficiaries.map((person) => (
+      <div
+        className="all-contact-item"
+        key={person.id}
+        onClick={() =>
+          navigate("/transfer", {
+            state: {
+              beneficiary: person,
+            },
+          })
+        }
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
 
-                    <div className="all-contact-info">
-                      <h5>{person.fullname}</h5>
-                      <p>{person.bank}</p>
-                      <p>{person.accountNumber}</p>
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <div className="empty-contacts">
-                  <FaUserCircle />
-                  <h4>
-                    {beneficiaries.length === 0
-                      ? "No beneficiaries yet"
-                      : "No matching beneficiaries"}
-                  </h4>
-                  <p>
-                    {beneficiaries.length === 0
-                      ? "Contacts you save when making transfers will appear here."
-                      : "Try searching with another name, bank or account number."}
-                  </p>
-                </div>
-              )}
-            </div>
+            navigate("/transfer", {
+              state: {
+                beneficiary: person,
+              },
+            });
+          }
+        }}
+      >
+        <FaUserCircle className="all-contact-avatar" />
+
+        <div className="all-contact-info">
+          <h5>{person.fullname}</h5>
+          <p>{person.bank}</p>
+          <p>{person.accountNumber}</p>
+        </div>
+      </div>
+    ))
+  ) : (
+    <div className="empty-contacts">
+      <FaUserCircle />
+      <h4>
+        {beneficiaries.length === 0
+          ? "No beneficiaries yet"
+          : "No matching beneficiaries"}
+      </h4>
+      <p>
+        {beneficiaries.length === 0
+          ? "Contacts you save when making transfers will appear here."
+          : "Try searching with another name, bank or account number."}
+      </p>
+    </div>
+  )}
+</div>
           </div>
         </div>
       </div>

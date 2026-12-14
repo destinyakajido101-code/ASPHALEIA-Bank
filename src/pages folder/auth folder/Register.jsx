@@ -7,6 +7,10 @@ import { useState } from "react";
 import Notification from "../../components folder/notification folder/Notification";
 import AuthLoader from "../../components folder/common folder/AuthLoader";
 import * as Yup from "yup";
+import generateCardNumber from "../../utils folder/generateCardNumber";
+
+
+
 
 function Register() {
   const [showNotification, setShowNotification] = useState(false);
@@ -84,6 +88,7 @@ onSubmit: (values) => {
       accountNumber: String(
         Math.floor(1000000000 + Math.random() * 9000000000)
       ),
+      cardNumber: generateCardNumber(),
 
       bankName: "ASPHALEIA Bank",
       accountType: "Savings",

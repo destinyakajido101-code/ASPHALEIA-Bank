@@ -10,6 +10,8 @@ import { login } from "../../features folder/auth folder/authSlice";
 import { setTransactions } from "../../features folder/transaction folder/transactionSlice";
 import { setBeneficiaries } from "../../features folder/beneficiary folder/beneficiarySlice";
 import AuthLoader from "../../components folder/common folder/AuthLoader";
+import generateCardNumber from "../../utils folder/generateCardNumber";
+
 
 function Login() {
   const [showNotification, setShowNotification] = useState(false);
@@ -56,11 +58,16 @@ function Login() {
 
       if (savedUser && savedUser.password === values.password) {
         const userWithBanking = {
-          ...savedUser,
-          balance: savedUser.balance ?? 0,
-          totalReceived: savedUser.totalReceived ?? 0,
-          totalTransferred: savedUser.totalTransferred ?? 0,
-        };
+  ...savedUser,
+  cardNumber:
+    savedUser.cardNumber ||
+    generateCardNumber(
+      savedAccounts.map((user) => user.cardNumber).filter(Boolean)
+    ),
+  balance: savedUser.balance ?? 0,
+  totalReceived: savedUser.totalReceived ?? 0,
+  totalTransferred: savedUser.totalTransferred ?? 0,
+};
 
         // Update the account in the saved accounts array
         const updatedAccounts = savedAccounts.map((user) =>

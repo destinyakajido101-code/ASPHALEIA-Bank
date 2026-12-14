@@ -9,17 +9,39 @@ import { useNavigate } from "react-router-dom";
 import { logout } from "../../features folder/auth folder/authSlice";
 import { setTransactions } from "../../features folder/transaction folder/transactionSlice";
 import { setBeneficiaries } from "../../features folder/beneficiary folder/beneficiarySlice";
+import AuthLoader from "../../components folder/common folder/AuthLoader";
+import Notification from "../../components folder/notification folder/Notification";
+
+
+
 
 function Profile() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const fileInputRef = useRef(null);
-
+  const [logoutLoading, setLogoutLoading] = useState(false);
   const user = useSelector((state) => state.auth.user);
   const darkMode = useSelector((state) => state.theme.darkMode);
 
   const [notifications, setNotifications] = useState(true);
+  const [showNotification, setShowNotification] = useState(false);
+
+  const [notificationData, setNotificationData] = useState({
+  type: "",
+  title: "",
+  message: "",
+});
+
+const showProfileNotification = (type, title, message) => {
+  setNotificationData({
+    type,
+    title,
+    message,
+  });
+
+  setShowNotification(true);
+};
 
   const [passwordMode, setPasswordMode] = useState(false);
 
@@ -40,15 +62,27 @@ function Profile() {
 
   const handlePasswordSave = () => {
     if (passwordData.currentPassword !== user.password) {
-      alert("Your current password is incorrect");
+     showProfileNotification(
+  "error",
+  "Password Verification Failed",
+  "The current password you entered is incorrect. Please try again.",
+);
       return;
     }
     if (passwordData.newPassword.length < 8) {
-      alert("Your new password must be at least 8 characters");
+      showProfileNotification(
+  "error",
+  "Password Too Short",
+  "Your new password must contain at least 8 characters for your account security.",
+);
       return;
     }
     if (passwordData.newPassword !== passwordData.confirmPassword) {
-      alert("Your new passwords do not match");
+     showProfileNotification(
+  "error",
+  "Passwords Do Not Match",
+  "Your new password and confirmation password are different. Please check them.",
+);
       return;
     }
     dispatch(
@@ -56,7 +90,11 @@ function Profile() {
         password: passwordData.newPassword,
       }),
     );
-    alert("Your password has been updated successfully");
+    showProfileNotification(
+  "success",
+  "Password Updated",
+  "Your account password has been successfully updated. Your security remains our priority.",
+);
 
     setPasswordData({
       currentPassword: "",
@@ -90,7 +128,11 @@ function Profile() {
 
     // Check that the email is valid
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
-      alert("Please enter a valid email address.");
+      showProfileNotification(
+  "error",
+  "Invalid Email Address",
+  "Please enter a valid email address before saving your profile.",
+);
       return;
     }
 
@@ -107,9 +149,11 @@ function Profile() {
     );
 
     if (emailExists) {
-      alert(
-        "This email address is already registered. Please use another email.",
-      );
+     showProfileNotification(
+  "error",
+  "Email Already Registered",
+  "This email address is already associated with another ASPHALEIA account. Please use a different email.",
+);
       return;
     }
 
@@ -150,7 +194,11 @@ function Profile() {
 
     setEditMode(false);
 
-    alert("Your profile has been updated successfully.");
+    showProfileNotification(
+  "success",
+  "Profile Updated",
+  "Your personal information has been successfully updated. Your account details are now up to date.",
+);
   };
 
   const handleImageChange = (e) => {
@@ -172,15 +220,31 @@ function Profile() {
   };
 
   const handleLogout = () => {
-    dispatch(setTransactions([]));
-    dispatch(setBeneficiaries([]));
-    dispatch(logout());
+    if (logoutLoading) return;
 
-    navigate("/login");
+    setLogoutLoading(true);
+
+    setTimeout(() => {
+      dispatch(setTransactions([]));
+      dispatch(setBeneficiaries([]));
+      dispatch(logout());
+
+      navigate("/login");
+    }, 3000);
   };
 
   return (
     <div className="container-fluid">
+      <Notification
+  isOpen={showNotification}
+  type={notificationData.type}
+  title={notificationData.title}
+  message={notificationData.message}
+  onClose={() => setShowNotification(false)}
+/>
+      {logoutLoading && (
+        <AuthLoader message="You are securely logging out of ASPHALEIA..." />
+      )}
       <div className="row">
         <div className="col-xl-2 sidebar-column">
           <Sidebar />
@@ -395,7 +459,9 @@ function Profile() {
             </div>
 
             <div className="profile-logout">
-              <button onClick={handleLogout}>Sign Out</button>
+              <button onClick={handleLogout} disabled={logoutLoading}>
+                Sign Out
+              </button>
             </div>
           </div>
         </div>

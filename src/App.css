@@ -1364,13 +1364,18 @@ body {
 
 @media (max-width: 576px) {
   .rewards-overlay {
-    padding: 10px;
-  }
+  padding: 10px 10px 100px;
+  overflow-y: auto;
+  align-items: flex-start;
+}
 
-  .rewards-modal {
-    max-height: 92vh;
-    border-radius: 12px;
-  }
+.rewards-modal {
+  width: 100%;
+  max-height: none;
+  margin: auto 0;
+  border-radius: 12px;
+  overflow: visible;
+}
 
   .rewards-header {
     padding: 17px;

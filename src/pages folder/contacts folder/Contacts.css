@@ -49,6 +49,16 @@
   white-space: nowrap;
 }
 
+.all-contact-item {
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.all-contact-item:hover {
+  transform: translateY(-3px);
+  border-color: #d4af37;
+}
+
 /* =================================
    SEARCH INPUT
 ================================= */

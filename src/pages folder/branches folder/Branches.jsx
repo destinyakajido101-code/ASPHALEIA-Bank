@@ -22,6 +22,9 @@ import "./Branches.css";
 function Branches() {
   // Get the logged-in customer's details
   const user = useSelector((state) => state.auth.user);
+  const fullCardNumber = user?.cardNumber
+  ? user.cardNumber.match(/.{1,4}/g).join(" ")
+  : "Card not available";
 
   const location = useLocation();
 
@@ -84,8 +87,8 @@ function Branches() {
                     </div>
 
                     <div className="atm-card-number">
-                      5398 &nbsp; XXXX &nbsp; XXXX &nbsp; 2048
-                    </div>
+  {fullCardNumber}
+</div>
 
                     <div className="atm-card-bottom">
                       <div>
