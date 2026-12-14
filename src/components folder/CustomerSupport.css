@@ -28,6 +28,9 @@
   animation: supportGlow 1.8s infinite ease-in-out;
 
   transition: transform 0.3s ease;
+  touch-action: none;
+user-select: none;
+-webkit-user-drag: none;
 }
 
 /* BLINKING GLOW */
