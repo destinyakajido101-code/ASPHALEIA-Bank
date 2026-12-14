@@ -68,7 +68,7 @@
   align-items: center;
   color: #c5a46d;
   font-size: 27px;
-  animation: transaction-counter-spin 2s linear infinite;
+  /* animation: transaction-counter-spin 2s linear infinite; */
 }
 
 .transaction-loader-content h2 {

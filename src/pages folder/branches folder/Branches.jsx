@@ -98,7 +98,7 @@ function Branches() {
 
                       <div>
                         <span>ACCOUNT TYPE</span>
-                        <h3>{user?.accountType || "PREMIUM"}</h3>
+                        {/* <h3>{user?.accountType || "PREMIUM"}</h3> */}
                       </div>
                     </div>
 

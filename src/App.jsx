@@ -19,12 +19,20 @@ import About from "./pages folder/about folder/About.jsx";
 import Branches from "./pages folder/branches folder/Branches.jsx";
 import Welcome from "./pages folder/welcome temp/Welcome.jsx";
 import NotFound from "./pages folder/error folder/NotFound.jsx";
+import CustomerSupport from "./components folder/CustomerSupport.jsx";
+
+
+
 
 function App() {
   const darkMode = useSelector((state) => state.theme.darkMode);
 
   return (
     <div className={darkMode ? "app dark-mode" : "app light-mode"}>
+
+
+  <CustomerSupport />
+
       <Routes>
         <Route path="/" element={<Welcome />} />
 

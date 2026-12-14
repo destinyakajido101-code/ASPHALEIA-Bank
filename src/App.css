@@ -1363,22 +1363,30 @@ body {
 ================================ */
 
 @media (max-width: 576px) {
-  .rewards-overlay {
-  padding: 10px 10px 100px;
-  overflow-y: auto;
-  align-items: flex-start;
-}
 
-.rewards-modal {
-  width: 100%;
-  max-height: none;
-  margin: auto 0;
-  border-radius: 12px;
-  overflow: visible;
-}
+  .rewards-overlay {
+    padding: 10px;
+    overflow: hidden;
+    align-items: center;
+  }
+
+  .rewards-modal {
+    width: 100%;
+    max-height: 85vh;
+    margin: 0;
+    border-radius: 12px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+    
+  }
 
   .rewards-header {
     padding: 17px;
+    position: sticky;
+    top: 0;
+    background: #171b22;
+    z-index: 20;
   }
 
   .rewards-header h3 {
@@ -1414,7 +1422,6 @@ body {
     flex-direction: column;
   }
 }
-
 
 /* DASHBOARD TRANSACTIONS SECTION */
 .dashboard-transactions {
@@ -2326,6 +2333,22 @@ body {
   border: 1px solid #dedfe3;
   border-radius: 8px;
   outline: none;
+}
+
+/* Back to Welcome Page */
+
+.register-back-home {
+  display: inline-block;
+  color: #b89b60;
+  font-size: 12px;
+  text-decoration: none;
+  margin-bottom: 25px;
+  transition: 0.3s ease;
+}
+
+.register-back-home:hover {
+  color: #d6bd83;
+  transform: translateX(-4px);
 }
 
 .register-form-content input:focus {

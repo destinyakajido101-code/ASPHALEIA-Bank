@@ -122,7 +122,7 @@ onSubmit: (values) => {
   });
 
   return (
-    <>
+   <>
       {loading && (
         <AuthLoader message="Welcome to ASPHALEIA. Preparing your secure login..." />
       )}
@@ -165,10 +165,17 @@ onSubmit: (values) => {
 
         {/* Right side - Registration form */}
         <div className="register-form-panel">
+          
           <div className="register-form-content">
+
+
+           <Link to="/" className="register-back-home">
+               ← Back to Welcome Page
+              </Link>
+
             <h2>Create Account</h2>
             <p>Join ASPHALEIA and experience exceptional banking.</p>
-
+           
             <form onSubmit={myformik.handleSubmit}>
               <div className="form-group">
                 <label>Full Name</label>

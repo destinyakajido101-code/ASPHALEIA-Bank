@@ -98,9 +98,17 @@
 
 /* Flip on hover and keyboard focus */
 .atm-card-scene:hover .atm-flip-card,
-.atm-flip-card:focus .atm-flip-card,
+.atm-flip-card:focus,
 .atm-flip-card:focus-within {
   transform: rotateY(180deg);
+}
+
+.atm-card-front {
+  z-index: 2;
+}
+
+.atm-card-back {
+  z-index: 1;
 }
 
 .atm-card-face {

@@ -13,7 +13,6 @@ function BankCard() {
     <section className="bank-card-section">
       <div className="bank-card-heading">
         <h3>My Cards</h3>
-        <button>+ Add Card</button>
       </div>
 
       {/* Platinum bank card */}
