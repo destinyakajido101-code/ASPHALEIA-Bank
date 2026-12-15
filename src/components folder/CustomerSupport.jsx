@@ -135,20 +135,19 @@ function CustomerSupport() {
       )}
 
       <a
-      href="mailto:destinyakajido101@gmail.com?subject=ASPHALEIA%20Customer%20Support"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="customer-support-button"
-        aria-label="Contact ASPHALEIA support"
-        draggable="false"
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
-        onClick={handleClick}
-      >
-        <FaEnvelope />
-      </a>
+  href="mailto:destinyakajido101@gmail.com?subject=ASPHALEIA%20Customer%20Support"
+  className="customer-support-button"
+  aria-label="Contact ASPHALEIA support"
+  draggable="false"
+  onPointerDown={handlePointerDown}
+  onPointerMove={handlePointerMove}
+  onPointerUp={handlePointerUp}
+  onPointerCancel={handlePointerUp}
+  onClick={handleClick}
+>
+  <FaEnvelope />
+</a>
+        
     </div>
   );
 }
