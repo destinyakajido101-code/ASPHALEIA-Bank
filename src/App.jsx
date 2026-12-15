@@ -1,6 +1,6 @@
 import "./App.css";
 
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 import Login from "./pages folder/auth folder/Login.jsx";
@@ -21,17 +21,33 @@ import Welcome from "./pages folder/welcome temp/Welcome.jsx";
 import NotFound from "./pages folder/error folder/NotFound.jsx";
 import CustomerSupport from "./components folder/CustomerSupport.jsx";
 
-
-
-
 function App() {
   const darkMode = useSelector((state) => state.theme.darkMode);
+  const location = useLocation();
+
+ const hideCustomerSupport =
+  [
+    "/",
+    "/login",
+    "/register",
+    "/forgot-password",
+  ].includes(location.pathname) ||
+  ![
+    "/dashboard",
+    "/profile",
+    "/add-money",
+    "/transactions",
+    "/savings",
+    "/transfer",
+    "/transfer-receipt",
+    "/contacts",
+    "/about",
+    "/branches",
+  ].includes(location.pathname);
 
   return (
     <div className={darkMode ? "app dark-mode" : "app light-mode"}>
-
-
-  <CustomerSupport />
+      {!hideCustomerSupport && <CustomerSupport />}
 
       <Routes>
         <Route path="/" element={<Welcome />} />
@@ -44,12 +60,11 @@ function App() {
           path="/dashboard"
           element={
             <ProtectedRoute>
-              {" "}
-              <Dashboard />{" "}
+              
+              <Dashboard />
             </ProtectedRoute>
           }
         />
-
 
         <Route path="/forgot-password" element={<ForgotPassword />} />
 
@@ -127,7 +142,7 @@ function App() {
           }
         />
 
-          <Route path="*" element={<NotFound />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </div>
   );
