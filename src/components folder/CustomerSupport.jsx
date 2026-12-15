@@ -135,7 +135,7 @@ function CustomerSupport() {
       )}
 
       <a
-        href="https://mail.google.com/mail/?view=cm&fs=1&to=destinyakajido101@gmail.com&su=ASPHALEIA%20Customer%20Support&body=Hello%20ASPHALEIA%20Support%20Team,%20I%20need%20assistance%20with..."
+      href="mailto:destinyakajido101@gmail.com?subject=ASPHALEIA%20Customer%20Support"
         target="_blank"
         rel="noopener noreferrer"
         className="customer-support-button"
