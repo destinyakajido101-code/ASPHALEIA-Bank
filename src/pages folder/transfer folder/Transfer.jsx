@@ -14,6 +14,27 @@ import TransactionLoader from "../../components folder/transload folder/Transact
 import "./Transfer.css";
 
 function Transfer() {
+  
+  const formatAmount = (value) => {
+  let cleanValue = value.replace(/,/g, "").replace(/[^\d.]/g, "");
+
+  const parts = cleanValue.split(".");
+
+  if (parts.length > 2) {
+    cleanValue = parts[0] + "." + parts.slice(1).join("");
+  }
+
+  const numberParts = cleanValue.split(".");
+
+  numberParts[0] = numberParts[0].replace(
+    /\B(?=(\d{3})+(?!\d))/g,
+    ","
+  );
+
+  return numberParts.join(".");
+};
+
+
   const user = useSelector((state) => state.auth.user);
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -33,7 +54,7 @@ function Transfer() {
   const [loading, setLoading] = useState(false);
 
   const balance = Number(user?.balance || 0);
-  const transferAmount = Number(amount);
+  const transferAmount = Number(amount.replace(/,/g, ""));
 
   const formattedAmount = transferAmount.toLocaleString("en-NG");
 
@@ -270,11 +291,12 @@ function Transfer() {
                   <div>
                     <label>Amount</label>
                     <input
-                      type="number"
+                      type="text"
+                      inputMode="decimal"
                       placeholder="Enter amount"
                       value={amount}
                       onChange={(e) => {
-                        setAmount(e.target.value);
+                        setAmount(formatAmount(e.target.value));
                         clearError("amount");
                       }}
                     />

@@ -5,12 +5,33 @@ import { FaArrowLeft, FaPiggyBank } from "react-icons/fa";
 import { useState } from "react";
 import { addTransaction } from "../features folder/transaction folder/transactionSlice";
 import BottomNav from "../components folder/layout folder/BottomNav.jsx";
+import Notification from "../components folder/notification folder/Notification";
 
 function Savings() {
+
+  const formatAmount = (value) => {
+  // Remove commas and anything that isn't a digit or decimal point
+  let cleanValue = value.replace(/,/g, "").replace(/[^\d.]/g, "");
+
+  // Allow only one decimal point
+  const parts = cleanValue.split(".");
+  if (parts.length > 2) {
+    cleanValue = parts[0] + "." + parts.slice(1).join("");
+  }
+
+  const numberParts = cleanValue.split(".");
+
+  // Add commas to the whole number
+  numberParts[0] = numberParts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+  return numberParts.join(".");
+};
+
   const dispatch = useDispatch();
 
   const user = useSelector((state) => state.auth.user);
   const navigate = useNavigate();
+
 
   const totalSavings = Number(user?.savings ?? 0);
   const savingsTarget = Number(user?.savingsTarget ?? 0);
@@ -20,21 +41,47 @@ function Savings() {
   const [amount, setAmount] = useState("");
   const [action, setAction] = useState("");
 
+  const [showNotification, setShowNotification] = useState(false);
+
+const [notificationData, setNotificationData] = useState({
+  type: "",
+  title: "",
+  message: "",
+});
+
+const showSavingsNotification = (type, title, message) => {
+  setNotificationData({
+    type,
+    title,
+    message,
+  });
+
+  setShowNotification(true);
+};
+
   const progress =
     savingsTarget > 0 ? Math.min((totalSavings / savingsTarget) * 100, 100) : 0;
 
   function handleSavings() {
-    const savingsAmount = Number(amount);
+    const savingsAmount = Number(amount.replace(/,/g, ""));
     const bankBalance = Number(user?.balance ?? 0);
 
     if (!savingsAmount || savingsAmount <= 0) {
-      alert("Please enter a valid amount");
+      showSavingsNotification(
+  "error",
+  "Invalid Amount",
+  "Please enter a valid amount greater than zero to continue.",
+);
       return;
     }
 
     if (action === "add") {
       if (savingsAmount > bankBalance) {
-        alert("Insufficient bank balance");
+        showSavingsNotification(
+  "error",
+  "Insufficient Balance",
+  "Your available bank balance is not enough to complete this savings deposit.",
+);
         return;
       }
 
@@ -46,7 +93,11 @@ function Savings() {
       );
     } else {
       if (savingsAmount > totalSavings) {
-        alert("Insufficient savings balance");
+        showSavingsNotification(
+  "error",
+  "Insufficient Savings",
+  "You do not have enough funds in your savings account for this withdrawal.",
+);
         return;
       }
 
@@ -73,27 +124,53 @@ function Savings() {
 
     setAmount("");
     setAction("");
+
+    showSavingsNotification(
+  "success",
+  action === "add" ? "Savings Deposit Successful" : "Withdrawal Successful",
+  action === "add"
+    ? "Your money has been successfully added to your ASPHALEIA savings."
+    : "Your savings withdrawal has been successfully transferred to your bank balance.",
+);
   }
 
   function handleTarget() {
-    const target = Number(targetAmount);
+    const target = Number(targetAmount.replace(/,/g, ""));
 
     if (!target || target <= 0) {
-      alert("Please enter a valid savings target");
+      showSavingsNotification(
+  "error",
+  "Invalid Savings Goal",
+  "Please enter a valid savings target greater than zero.",
+);
       return;
     }
 
     dispatch(
       updateProfile({
-        savingsTarget: target,
+        savingsTarget: savingsTarget + target,
       }),
     );
 
     setTargetAmount("");
+
+    showSavingsNotification(
+  "success",
+  "Savings Goal Updated",
+  "Your savings target has been successfully saved. Keep building towards your financial goals.",
+);
   }
 
   return (
     <div className="savings-page">
+
+       <Notification
+      isOpen={showNotification}
+      type={notificationData.type}
+      title={notificationData.title}
+      message={notificationData.message}
+      onClose={() => setShowNotification(false)}
+    />
       <button onClick={() => navigate("/dashboard")}>
         <FaArrowLeft /> Back to Dashboard
       </button>
@@ -120,10 +197,10 @@ function Savings() {
           <h3>Set Your Savings Goal</h3>
 
           <input
-            type="number"
+            type="text"
             placeholder="Enter your savings target"
             value={targetAmount}
-            onChange={(e) => setTargetAmount(e.target.value)}
+            onChange={(e) => setTargetAmount(formatAmount(e.target.value))}
           />
 
           <button onClick={handleTarget}>Save Goal</button>
@@ -177,10 +254,10 @@ function Savings() {
             <h3>{action === "add" ? "Add to Savings" : "Withdraw Savings"}</h3>
 
             <input
-              type="number"
+              type="text"
               placeholder="Enter amount"
               value={amount}
-              onChange={(e) => setAmount(e.target.value)}
+              onChange={(e) => setAmount(formatAmount(e.target.value))}
             />
 
             <button onClick={handleSavings}> Confirm</button>

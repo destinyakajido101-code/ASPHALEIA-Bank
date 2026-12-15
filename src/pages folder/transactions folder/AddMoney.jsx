@@ -8,6 +8,24 @@ import BottomNav from "../../components folder/layout folder/BottomNav.jsx";
 import Notification from "../../components folder/notification folder/Notification";
 
 function AddMoney() {
+  const formatAmount = (value) => {
+  // Remove commas and anything that isn't a digit or decimal point
+  let cleanValue = value.replace(/,/g, "").replace(/[^\d.]/g, "");
+
+  // Allow only one decimal point
+  const parts = cleanValue.split(".");
+  if (parts.length > 2) {
+    cleanValue = parts[0] + "." + parts.slice(1).join("");
+  }
+
+  const numberParts = cleanValue.split(".");
+
+  // Add commas to the whole number
+  numberParts[0] = numberParts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+  return numberParts.join(".");
+};
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -25,7 +43,7 @@ const [notificationData, setNotificationData] = useState({
   const handleDeposit = (e) => {
   e.preventDefault();
 
-  const depositAmount = Number(amount);
+  const depositAmount = Number(amount.replace(/,/g, ""));
 
   if (!depositAmount || depositAmount <= 0) {
     setNotificationData({
@@ -113,10 +131,11 @@ const [notificationData, setNotificationData] = useState({
             <label>Enter Amount (₦)</label>
 
             <input
-              type="number"
+              type="text"
+              inputMode="decimal"
               placeholder="0.00"
               value={amount}
-              onChange={(e) => setAmount(e.target.value)}
+              onChange={(e) => setAmount(formatAmount(e.target.value))}
             />
 
             <button type="submit">Confirm Deposit</button>
